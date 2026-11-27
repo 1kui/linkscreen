@@ -1,0 +1,5 @@
+/target
+host/target
+dist/
+*.jpg
+*.log
