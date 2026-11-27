@@ -245,6 +245,7 @@ fn target_size(src_w: u32, src_h: u32, max_width: Option<u32>) -> (u32, u32) {
     }
 }
 
+#[allow(unused_assignments)]
 fn capture_loop(mon: display::Monitor, cfg: Config, bus: Arc<FrameBus>) {
     let mut cap = match capture::Capturer::new(mon.left, mon.top, mon.width, mon.height) {
         Ok(c) => c,

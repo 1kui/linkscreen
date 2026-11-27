@@ -5,7 +5,7 @@
 
 use std::mem::size_of;
 
-use windows_sys::Win32::Foundation::{BOOL, LPARAM, RECT, TRUE};
+use windows_sys::Win32::Foundation::{LPARAM, RECT};
 use windows_sys::Win32::Graphics::Gdi::{
     EnumDisplayMonitors, GetMonitorInfoW, HDC, HMONITOR, MONITORINFO, MONITORINFOEXW,
 };
@@ -28,13 +28,13 @@ unsafe extern "system" fn enum_cb(
     _hdc: HDC,
     _clip: *mut RECT,
     data: LPARAM,
-) -> BOOL {
+) -> i32 {
     let out = &mut *(data as *mut Vec<Monitor>);
     let mut info: MONITORINFOEXW = std::mem::zeroed();
     info.monitorInfo.cbSize = size_of::<MONITORINFOEXW>() as u32;
     let as_base = &mut info as *mut MONITORINFOEXW as *mut MONITORINFO;
     if GetMonitorInfoW(hmon, as_base) == 0 {
-        return TRUE;
+        return 1;
     }
     let name_len = info
         .szDevice
@@ -52,7 +52,7 @@ unsafe extern "system" fn enum_cb(
         height: rc.bottom - rc.top,
         primary: (info.monitorInfo.dwFlags & MONITORINFOF_PRIMARY) != 0,
     });
-    TRUE
+    1
 }
 
 pub fn list() -> Vec<Monitor> {
